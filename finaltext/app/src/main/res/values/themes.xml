@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.FinalText" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/mcu_red</item>
+        <item name="colorPrimaryVariant">@color/mcu_red_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/mcu_accent_blue</item>
+        <item name="android:windowBackground">@color/mcu_bg</item>
+        <item name="android:statusBarColor">@color/mcu_red</item>
+    </style>
+
+    <style name="Theme.FinalText" parent="Base.Theme.FinalText" />
+</resources>
