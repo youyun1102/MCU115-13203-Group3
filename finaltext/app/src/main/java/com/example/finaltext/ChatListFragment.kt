@@ -41,6 +41,10 @@ class ChatListFragment : Fragment() {
         currentUserEmail = (firebaseUser?.email ?: prefs.getString("currentUserEmail", "12345678@me.mcu.edu.tw"))?.trim()?.lowercase() ?: ""
 
         setupRecyclerView()
+<<<<<<< HEAD
+=======
+        setupListeners()
+>>>>>>> origin/master
         loadChatRooms()
     }
 
@@ -65,6 +69,61 @@ class ChatListFragment : Fragment() {
         binding.rvChatRooms.adapter = adapter
     }
 
+<<<<<<< HEAD
+=======
+    private fun setupListeners() {
+        binding.btnSimulateBuyer.setOnClickListener {
+            simulateBuyerMessage()
+        }
+    }
+
+    private fun simulateBuyerMessage() {
+        val virtualBuyerEmail = "buyer_test@me.mcu.edu.tw"
+        val virtualBuyerId = "buyer_test"
+        val bookTitle = "統計學"
+        val bookId = "sim_book_stats"
+        val bookPrice = 400
+
+        val buyerSafe = virtualBuyerEmail.replace(".", "_")
+        val sellerSafe = currentUserEmail.replace(".", "_")
+        val roomId = "${bookId}_${buyerSafe}_${sellerSafe}"
+
+        val chatRoom = ChatRoom(
+            roomId = roomId,
+            bookId = bookId,
+            bookTitle = bookTitle,
+            bookPrice = bookPrice,
+            buyerEmail = virtualBuyerEmail,
+            sellerEmail = currentUserEmail,
+            buyerId = virtualBuyerId,
+            sellerId = currentUserEmail.substringBefore("@"),
+            lastMessage = "同學你好，請問《統計學》還有嗎？明天方便在資訊大樓面交嗎？",
+            lastTimestamp = System.currentTimeMillis()
+        )
+
+        val chatMsg = com.example.finaltext.data.ChatMessage(
+            id = System.currentTimeMillis().toString(),
+            senderEmail = virtualBuyerEmail,
+            senderId = virtualBuyerId,
+            receiverId = currentUserEmail.substringBefore("@"),
+            bookId = bookId,
+            messageText = "同學你好，請問《統計學》還有嗎？明天方便在資訊大樓面交嗎？",
+            text = "同學你好，請問《統計學》還有嗎？明天方便在資訊大樓面交嗎？",
+            timestamp = System.currentTimeMillis(),
+            isFromMe = false
+        )
+
+        try {
+            val db = FirebaseDatabase.getInstance("https://studyloop-ef7be-default-rtdb.asia-southeast1.firebasedatabase.app")
+            db.getReference("chat_rooms").child(roomId).setValue(chatRoom)
+            db.getReference("chat_messages").child(roomId).push().setValue(chatMsg)
+            Toast.makeText(requireContext(), "已成功模擬買家私訊，請查看聊天室列表！", Toast.LENGTH_SHORT).show()
+        } catch (e: Exception) {
+            Toast.makeText(requireContext(), "模擬失敗: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+>>>>>>> origin/master
     private fun loadChatRooms() {
         try {
             val db = FirebaseDatabase.getInstance("https://studyloop-ef7be-default-rtdb.asia-southeast1.firebasedatabase.app")

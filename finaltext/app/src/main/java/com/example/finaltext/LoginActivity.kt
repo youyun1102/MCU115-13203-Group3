@@ -133,6 +133,28 @@ class LoginActivity : AppCompatActivity() {
                     }
             }
         }
+<<<<<<< HEAD
+=======
+
+        binding.btnGuest.setOnClickListener {
+            Toast.makeText(this, "以銘傳校園快捷身份體驗平台(測試)", Toast.LENGTH_SHORT).show()
+            simulateFirebaseLoginForNow()
+        }
+    }
+
+    private fun simulateFirebaseLoginForNow() {
+        val email = "12345678@me.mcu.edu.tw"
+        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit()
+            .putBoolean("isLoggedIn", true)
+            .putString("currentUserEmail", email)
+            .putString("userEmail", email)
+            .apply()
+
+        setupCurrentUser(email)
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
+>>>>>>> origin/master
     }
 
     private fun setupCurrentUser(email: String) {
