@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">CampusBookTrade</string>
+    <string name="app_sub_title">大學二手書交易平台</string>
+    <string name="default_web_client_id">YOUR_CLIENT_ID_HERE</string>
+</resources>
