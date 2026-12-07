@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/mcu_bg"
+    android:fitsSystemWindows="true"
     tools:context=".ChatActivity">
 
     <!-- Header Toolbar -->
@@ -136,12 +137,17 @@
         <EditText
             android:id="@+id/etMessageInput"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/bg_search_box"
+            android:enabled="true"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
             android:hint="請輸入訊息..."
             android:imeOptions="actionSend"
-            android:inputType="text"
+            android:inputType="textMultiLine"
+            android:maxLines="4"
+            android:minHeight="44dp"
             android:paddingHorizontal="16dp"
             android:textColor="@color/text_primary"
             android:textColorHint="@color/text_secondary"

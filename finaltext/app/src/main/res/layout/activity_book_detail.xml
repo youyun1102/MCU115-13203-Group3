@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/mcu_bg"
+    android:fitsSystemWindows="true"
     tools:context=".BookDetailActivity">
 
     <!-- Top Toolbar -->
@@ -245,7 +246,7 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Action Bar (Chat with Seller / Favorite) -->
+    <!-- Bottom Action Bar (Chat with Seller / Favorite OR Delete for Owner) -->
     <LinearLayout
         android:id="@+id/bottomActionBar"
         android:layout_width="match_parent"
@@ -256,6 +257,17 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="16dp">
+
+        <TextView
+            android:id="@+id/tvOwnerNotice"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="這是您上架的書籍"
+            android:textColor="@color/mcu_red"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnFavoriteDetail"
@@ -283,5 +295,18 @@
             app:cornerRadius="25dp"
             app:icon="@drawable/ic_chat"
             app:iconTint="@color/white" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDeleteBook"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1.2"
+            android:layout_marginStart="12dp"
+            android:backgroundTint="@color/mcu_red"
+            android:text="下架此書籍 (刪除)"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:cornerRadius="25dp" />
     </LinearLayout>
 </RelativeLayout>

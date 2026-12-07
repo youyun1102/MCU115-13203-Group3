@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:id="@+id/nav_books"
+        android:id="@+id/nav_buy"
         android:icon="@drawable/ic_home"
-        android:title="二手書" />
+        android:title="買書" />
+    <item
+        android:id="@+id/nav_upload"
+        android:icon="@drawable/ic_add"
+        android:title="上架" />
     <item
         android:id="@+id/nav_timer"
         android:icon="@drawable/ic_timer"
-        android:title="專注計時" />
+        android:title="專注" />
+    <item
+        android:id="@+id/nav_chat"
+        android:icon="@drawable/ic_chat"
+        android:title="聊天室" />
     <item
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_profile"
-        android:title="個人中心" />
+        android:title="我的" />
 </menu>

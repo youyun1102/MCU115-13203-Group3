@@ -24,7 +24,8 @@ class ChatAdapter(
     override fun onBindViewHolder(holder: ChatViewHolder, position: Int) {
         val msg = messages[position]
         holder.binding.tvMessageText.text = msg.messageText
-        holder.binding.tvTimestamp.text = msg.timestamp
+        val sdf = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
+        holder.binding.tvTimestamp.text = sdf.format(java.util.Date(msg.timestamp))
 
         val layoutParams = holder.binding.bubbleLayout.layoutParams as LinearLayout.LayoutParams
         if (msg.isFromMe) {

@@ -2,7 +2,8 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="match_parent"
+    android:background="@color/mcu_bg">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,7 +14,8 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="新增二手書籍"
+            android:layout_marginBottom="16dp"
+            android:text="刊登二手書籍"
             android:textColor="@color/mcu_red"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -22,13 +24,16 @@
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="書名 (Title)">
+            android:layout_marginBottom="12dp"
+            android:hint="書名">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNewTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:enabled="true"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
                 android:inputType="text" />
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -36,13 +41,16 @@
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="作者 (Author)">
+            android:layout_marginBottom="12dp"
+            android:hint="作者">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNewAuthor"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:enabled="true"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
                 android:inputType="text" />
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -50,60 +58,75 @@
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="預售價格 (NT$)">
+            android:layout_marginBottom="12dp"
+            android:hint="價格 (NT$)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNewPrice"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:enabled="true"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
                 android:inputType="number" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="選擇系所"
-            android:textColor="@color/text_primary"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            android:layout_marginBottom="4dp"
+            android:text="適用系所"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
 
         <Spinner
             android:id="@+id/spNewDept"
             android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:layout_marginTop="4dp"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_search_box" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="書況"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <Spinner
+            android:id="@+id/spNewCondition"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp"
             android:background="@drawable/bg_search_box" />
 
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="書況 (例如: 九成新、全套無畫記)">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etNewCondition"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="text" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="詳細說明 (面交地點、附贈講義等)">
+            android:layout_marginBottom="24dp"
+            android:hint="面交地點 / 備註">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNewDesc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:enabled="true"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
                 android:gravity="top"
-                android:inputType="textMultiLine"
-                android:minLines="3" />
+                android:inputType="textMultiLine|textCapSentences"
+                android:lines="3" />
         </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSubmitBook"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:text="確認上架"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="27dp" />
     </LinearLayout>
 </ScrollView>

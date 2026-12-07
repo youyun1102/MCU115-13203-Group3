@@ -93,7 +93,7 @@ object BookRepository {
                 receiverId = "buyer",
                 bookId = "1",
                 messageText = "請問這本書還在嗎？",
-                timestamp = "14:20",
+                timestamp = System.currentTimeMillis() - 120000, // 2 mins ago
                 isFromMe = false
             ),
             ChatMessage(
@@ -102,7 +102,7 @@ object BookRepository {
                 receiverId = "銘傳40036",
                 bookId = "1",
                 messageText = "在的，約明天面交嗎？",
-                timestamp = "14:22",
+                timestamp = System.currentTimeMillis(),
                 isFromMe = true
             )
         )
@@ -117,6 +117,10 @@ object BookRepository {
         if (book.isMine) {
             currentUser.listedCount++
         }
+    }
+
+    fun deleteBook(id: String) {
+        booksList.removeAll { it.id == id }
     }
 
     fun removeBook(id: String) {
@@ -141,14 +145,13 @@ object BookRepository {
 
     fun addChatMessage(bookId: String, text: String, isFromMe: Boolean): ChatMessage {
         val list = chatMessagesMap.getOrPut(bookId) { mutableListOf() }
-        val sdf = SimpleDateFormat("HH:mm", Locale.getDefault())
         val msg = ChatMessage(
             id = System.currentTimeMillis().toString(),
             senderId = if (isFromMe) currentUser.studentId else "賣家",
             receiverId = if (isFromMe) "賣家" else currentUser.studentId,
             bookId = bookId,
             messageText = text,
-            timestamp = sdf.format(Date()),
+            timestamp = System.currentTimeMillis(),
             isFromMe = isFromMe
         )
         list.add(msg)
